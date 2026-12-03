@@ -1,22 +1,35 @@
+import matplotlib
+# ¡IMPORTANTE! Forzar el backend 'pgf' ANTES de importar pyplot
+matplotlib.use('pgf') 
+
 import matplotlib.pyplot as plt
 from cycler import cycler
+
 def configure_matplotlib():
-    # Configuración estilo revtex4
-    plt.style.use('default')  # Empezar desde cero
-    # okabe-ito color blind palette
+    plt.style.use('default')
+    
     color_blind_palette = [
         '#E69F00', '#56B4E9', '#009E73', '#F0E442',
         '#0072B2', '#D55E00', '#CC79A7'
     ]
 
     rcparams = {
-        # Fuentes
-        'font.family': 'serif',
-        'font.serif': ['Times New Roman', 'DejaVu Serif', 'Computer Modern Roman'],
-        'font.size': 10,
-        'font.weight': 'normal',
+        # --- Configuración del backend y LaTeX ---
+        'text.usetex': True,
+        'pgf.texsystem': 'pdflatex',  # Usar pdflatex es más seguro para paquetes de fuentes
+        'pgf.rcfonts': False,         # Evita que Matplotlib imponga sus fuentes
         
-        # Tamaño de figura (ancho de columna típico de revtex4: ~3.5 pulgadas)
+        # Preámbulo exacto usando los paquetes de la clase odj-journal
+        'pgf.preamble': '\n'.join([
+            r'\usepackage[scaled=0.97]{fbb}',         # Fuente serif principal
+            r'\usepackage[semibold]{sourcesanspro}',  # Fuente sans-serif
+            r'\usepackage{sansmath}',                 # Matemáticas sans-serif
+            r'\usepackage[italic,eulergreek]{mathastext}', # Matemáticas con fuente de texto
+            r'\usepackage{amsmath, amssymb}',
+            r'\usepackage{siunitx}',
+        ]),
+
+        # Tamaño de figura
         'figure.figsize': (3.5, 2.8),
         'figure.dpi': 100,
         'figure.facecolor': 'white',
@@ -52,10 +65,13 @@ def configure_matplotlib():
         'savefig.bbox': 'tight',
         'savefig.pad_inches': 0.05,
 
-        'text.usetex': True,
-        'text.latex.preamble': '\\usepackage{amsmath, amssymb}\n\\usepackage{siunitx}',
-        'pgf.texsystem': 'xelatex'
+        # Fuentes de reserva en caso de que usetex se desactive
+        'font.family': 'serif',
+        'font.serif': ['FBB', 'Times New Roman', 'DejaVu Serif'],
     }
+    
     rcparams['axes.prop_cycle'] = cycler(color=color_blind_palette)
-
     plt.rcParams.update(rcparams)
+
+# Llama a la función para aplicar la configuración
+# configure_matplotlib()
