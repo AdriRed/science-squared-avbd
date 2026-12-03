@@ -12,7 +12,7 @@ An analysis of research publications associated with Catalonia. The project expl
 
 ## Team
 
-Albert Fontbuté · Alba Sentoll · Carlos Jové · Adrià Rojo
+Albert Fontbuté · Alba Sentoll · Carlos Jover · Adrià Rojo
 
 ## Data sources
 
